@@ -10,10 +10,13 @@ npm-debug.log*
 # Android
 android/.gradle/
 android/local.properties
+android/keystore.properties
 android/app/google-services.json
 android/app/build/
 *.apk
 *.aab
+*.jks
+*.keystore
 
 # Local config
 config.txt

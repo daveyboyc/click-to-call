@@ -1,57 +1,48 @@
-# Google Play Store - Data Safety Form Answers
+# Google Play Store — Data Safety Form Answers
 
 ## Data Collection
 
 **Does your app collect or share any of the required user data types?**  
-Yes - Device or other IDs
+Yes — Device or other IDs
 
-**Is data collected encrypted in transit?**  
-Yes
+**Is all of the user data collected by your app encrypted in transit?**  
+Yes (HTTPS/TLS for all relay requests and Firebase Cloud Messaging)
 
-**Do you provide a way for users to request data deletion?**  
-Yes - Users can uninstall the app or re-pair to generate a new token
+**Do you provide a way for users to request that their data is deleted?**  
+Yes — In-app **"Unpair & Delete Data"** button permanently deletes the device pairing record and FCM token from Cloud Firestore immediately (`DELETE /device`). Users can also email `davidcrawford83@gmail.com`.
 
 ---
 
 ## Data Types
 
 ### Device or other IDs
-- **Collected:** Yes
-- **Shared with others:** No
-- **Encrypted in transit:** Yes
-- **Purpose:** To route phone number requests from the browser extension to the correct paired device
+- **Collected:** Yes (Firebase Cloud Messaging registration token and random pairing ID)
+- **Shared with third parties:** No
+- **Processed ephemerally:** No (stored in Cloud Firestore while paired so the browser can route numbers and handle token rotation)
+- **Required vs Optional:** Required for app functionality
+- **Purpose:** App functionality (routing clicked phone numbers from the user's paired browser extension to their Android device)
+
+### Phone numbers
+- **Collected:** No (clicked phone numbers are transmitted transiently via FCM to open Android's native dialer and are not persisted on our servers)
+
+### Camera / Photos
+- **Collected:** No (camera permission is used solely on-device for QR code scanning; no images are saved or transmitted)
 
 ---
 
 ## Security Practices
 
-**We use:**
-- HTTPS/TLS for all data in transit
-- Firebase Cloud Messaging for push notifications
-- No personal data is stored on external servers beyond the device token
+- HTTPS/TLS encryption for all data in transit
+- Bearer API key authentication (`SHA-256` hashed in Firestore) required to relay numbers
+- Strict backend-only Firestore security rules (`allow read, write: if false;` for direct client access)
+- In-app **Unpair & Delete Data** action deletes the cloud pairing record immediately
 
 ---
 
-## Explanations
+## Play Store Metadata
 
-### Why is this data collected?
-The device token is required to route clicked phone numbers from the browser extension to the user's paired Android device. Without this token, the app cannot receive call requests.
-
-### Is data shared with third parties?
-No. The device token is only used to deliver phone numbers from the relay service to the paired device.
-
-### How can users delete data?
-Users can uninstall the app, which removes the token. They can also re-pair with a new token by reinstalling the app.
-
----
-
-## Play Store Specific
-
-**App category:** Productivity
-
-**Content rating:** Everyone
-
-**Target audience:** Adults, Teens
-
-**Release notes for first version:**
-Initial release of Click to Call - send phone numbers from your browser to your Android device for instant dialing.
+- **App category:** Productivity
+- **Content rating:** Everyone
+- **Target audience:** Adults, Teens
+- **Privacy Policy URL:** `https://daveyboyc.github.io/click-to-call/privacy.html`
+- **Target SDK:** API 35 (Android 15)

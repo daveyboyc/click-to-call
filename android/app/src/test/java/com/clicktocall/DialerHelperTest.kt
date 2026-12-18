@@ -2,12 +2,22 @@ package com.clicktocall
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class DialerHelperTest {
+    @Test
+    fun createDialIntent_usesActionDialAndPreservesLeadingPlus() {
+        val intent = DialerHelper.createDialIntent("+442079460958")
+
+        assertEquals("android.intent.action.DIAL", intent.action)
+        assertEquals("tel:+442079460958", intent.dataString)
+    }
+
     @Test
     fun sanitiseNumber_preservesLeadingPlus() {
         assertEquals("+34612345678", DialerHelper.sanitiseNumber("+34 612 345 678"))
