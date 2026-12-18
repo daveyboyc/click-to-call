@@ -2,9 +2,12 @@
   "manifest_version": 3,
   "name": "Click to Call",
   "version": "1.0.0",
-  "description": "Detect phone numbers on pages and relay them to an Android device.",
+  "description": "Detect phone numbers on pages and send them to your paired Android device with one click.",
   "permissions": ["storage"],
-  "host_permissions": ["<all_urls>"],
+  "host_permissions": [
+    "https://us-central1-click-to-call-76c61.cloudfunctions.net/*",
+    "https://relay-wzd65p5l6a-uc.a.run.app/*"
+  ],
   "background": {
     "service_worker": "background/service-worker.js",
     "type": "module"
