@@ -8,24 +8,61 @@
   </head>
   <body>
     <main class="popup">
-      <h1>Click to Call</h1>
-      <form id="settings-form">
-        <label>
-          <span>Relay URL</span>
-          <input id="relay-url" name="relayUrl" type="url" placeholder="https://.../relay" required />
-        </label>
-        <label>
-          <span>Device token</span>
-          <input id="device-token" name="deviceToken" type="text" placeholder="paired-device-token" required />
-        </label>
+      <header class="header">
+        <h1>Click to Call</h1>
+        <span id="pair-badge" class="badge badge-unpaired">Not paired</span>
+      </header>
+
+      <section class="card" id="pairing-card">
+        <p id="paired-summary" class="summary" hidden></p>
+
+        <div class="actions">
+          <button type="button" id="pair-btn" class="btn-primary">Pair Android Phone</button>
+          <button type="button" id="unpair-btn" class="btn-danger" hidden>Unpair</button>
+        </div>
+
+        <div id="qr-section" class="qr-section" hidden>
+          <p class="qr-title">Scan with the Click to Call Android app</p>
+          <canvas id="qr-code" width="200" height="200"></canvas>
+          <p id="qr-hint" class="qr-hint">Waiting for phone scan...</p>
+          <button type="button" id="cancel-pair-btn" class="btn-secondary">Cancel</button>
+        </div>
+      </section>
+
+      <form id="settings-form" class="card">
         <label class="checkbox-row">
           <input id="enabled" name="enabled" type="checkbox" />
           <span>Enable click-to-call on pages</span>
         </label>
-        <button type="submit">Save</button>
+
+        <label class="field">
+          <span>Default country (for local numbers)</span>
+          <select id="default-country" name="defaultCountry">
+            <option value="GB">United Kingdom (+44)</option>
+            <option value="US">United States / Canada (+1)</option>
+            <option value="IE">Ireland (+353)</option>
+            <option value="ES">Spain (+34)</option>
+            <option value="FR">France (+33)</option>
+            <option value="DE">Germany (+49)</option>
+            <option value="NL">Netherlands (+31)</option>
+            <option value="AU">Australia (+61)</option>
+          </select>
+        </label>
+
+        <details class="advanced">
+          <summary>Advanced relay settings</summary>
+          <label class="field">
+            <span>Relay URL</span>
+            <input id="relay-url" name="relayUrl" type="url" placeholder="https://.../relay" />
+          </label>
+        </details>
+
+        <button type="submit" class="btn-secondary">Save Settings</button>
       </form>
+
       <p id="status" class="status" aria-live="polite"></p>
-      <section>
+
+      <section class="card">
         <h2>Recent sends</h2>
         <ul id="history" class="history"></ul>
       </section>
